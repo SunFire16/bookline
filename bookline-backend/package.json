@@ -19,6 +19,7 @@
   "author": "Mario (Bookline)",
   "license": "MIT",
   "dependencies": {
+    "axios": "^1.13.2",
     "bcryptjs": "^3.0.3",
     "body-parser": "^1.20.3",
     "cors": "^2.8.5",
@@ -27,6 +28,7 @@
     "express": "^4.19.2",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.5.1",
+    "multer": "^2.0.2",
     "mysql2": "^3.11.3",
     "node-cron": "^4.2.1",
     "nodemailer": "^7.0.10",

@@ -32,8 +32,25 @@ export const useAuthStore = defineStore('auth', {
         password,
       })
 
-      this.user = data.user
-      this.accessToken = data.access
+      if (data.success) {
+        this.user = data.data.user
+        this.accessToken = data.data.token
+      } else {
+        throw new Error(data.error || 'Login failed')
+      }
+    },
+
+    async register(payload: any) {
+      const { $api } = useNuxtApp() as any
+
+      const { data } = await $api.post('/auth/register', payload)
+
+      if (data.success) {
+        this.user = data.data.user
+        this.accessToken = data.data.token
+      } else {
+        throw new Error(data.error || 'Registration failed')
+      }
     },
 
     logout() {

@@ -37,6 +37,13 @@ const submit = async () => {
         <button :disabled="loading" @click="submit" class="w-full rounded-xl bg-blue-600 text-white py-2">
           {{ loading ? 'Entrando...' : 'Entrar' }}
         </button>
+
+        <div class="text-center text-sm">
+          <NuxtLink to="/register" class="text-blue-600 hover:underline">
+            ¿No tienes cuenta? Regístrate
+          </NuxtLink>
+        </div>
+
         <p v-if="errorMsg" class="text-red-600 text-sm">{{ errorMsg }}</p>
       </div>
     </div>

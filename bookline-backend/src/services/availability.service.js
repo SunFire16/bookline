@@ -1,7 +1,7 @@
 import db from "../config/db_mysql.js";
 import dayjs from "dayjs";
 
-function q(sql, p=[]) {
+function q(sql, p = []) {
   return new Promise((res, rej) => db.query(sql, p, (e, r) => e ? rej(e) : res(r)));
 }
 
@@ -9,8 +9,8 @@ function hasOverlap(aStart, aEnd, bStart, bEnd) {
   return aStart.isBefore(bEnd) && aEnd.isAfter(bStart);
 }
 
-async function getSetting(business_id, key, fallback=null) {
-  const rows = await q("SELECT value FROM settings WHERE business_id=? AND `key`=?", [business_id, key]);
+async function getSetting(business_id, key, fallback = null) {
+  const rows = await q("SELECT value FROM settings WHERE business_id=? AND `key_name`=?", [business_id, key]);
   return rows[0]?.value ?? fallback;
 }
 
@@ -19,10 +19,10 @@ export async function getAvailableSlots({ business_id, service_id, date, employe
   const weekday = d.day();
 
   // SETTINGS por negocio
-  const slotStepMin        = Number(await getSetting(business_id, "slot_step_min", "15"));
-  const minLeadTimeMin     = Number(await getSetting(business_id, "min_lead_time_min", "0"));
-  const sameDayAllowed     = (await getSetting(business_id, "same_day_allowed", "true")) === "true";
-  const maxAdvanceDays     = Number(await getSetting(business_id, "max_advance_days", "60"));
+  const slotStepMin = Number(await getSetting(business_id, "slot_step_min", "15"));
+  const minLeadTimeMin = Number(await getSetting(business_id, "min_lead_time_min", "0"));
+  const sameDayAllowed = (await getSetting(business_id, "same_day_allowed", "true")) === "true";
+  const maxAdvanceDays = Number(await getSetting(business_id, "max_advance_days", "60"));
 
   // Reglas de antelación / mismo día
   const now = dayjs();
@@ -37,7 +37,7 @@ export async function getAvailableSlots({ business_id, service_id, date, employe
   if (!srv.length) return [];
   const duration = Number(srv[0].duration_min);
   const padBefore = Number(srv[0].padding_before_min || 0);
-  const padAfter  = Number(srv[0].padding_after_min  || 0);
+  const padAfter = Number(srv[0].padding_after_min || 0);
   const totalBlock = duration + padBefore + padAfter; // bloque efectivo para agenda
 
   // Horarios
@@ -50,7 +50,7 @@ export async function getAvailableSlots({ business_id, service_id, date, employe
 
   // Rango del día
   const startDay = d.startOf("day").format("YYYY-MM-DD HH:mm:ss");
-  const endDay   = d.endOf("day").format("YYYY-MM-DD HH:mm:ss");
+  const endDay = d.endOf("day").format("YYYY-MM-DD HH:mm:ss");
 
   // Bloqueos (feriados) + breaks de empleados
   const blk = await q(
@@ -59,7 +59,7 @@ export async function getAvailableSlots({ business_id, service_id, date, employe
   );
   const brk = employee_id
     ? await q("SELECT starts_at, ends_at FROM breaks WHERE business_id=? AND employee_id=? AND NOT(ends_at<=? OR starts_at>=?)",
-              [business_id, employee_id, startDay, endDay])
+      [business_id, employee_id, startDay, endDay])
     : [];
 
   // Citas de ese día
@@ -72,12 +72,12 @@ export async function getAvailableSlots({ business_id, service_id, date, employe
 
   for (const s of sch) {
     let cursor = dayjs(`${d.format("YYYY-MM-DD")} ${s.start_time}`);
-    const end  = dayjs(`${d.format("YYYY-MM-DD")} ${s.end_time}`);
+    const end = dayjs(`${d.format("YYYY-MM-DD")} ${s.end_time}`);
 
     while (true) {
       const slotStart = cursor.add(padBefore, "minute");               // empezará tras el pad previo
-      const blockEnd  = cursor.add(totalBlock, "minute");              // bloque completo (servicio + pads)
-      const slotEnd   = cursor.add(padBefore + duration, "minute");    // hora fin “visible” al cliente
+      const blockEnd = cursor.add(totalBlock, "minute");              // bloque completo (servicio + pads)
+      const slotEnd = cursor.add(padBefore + duration, "minute");    // hora fin “visible” al cliente
 
       // fin del horario
       if (blockEnd.isAfter(end)) break;
@@ -90,7 +90,7 @@ export async function getAvailableSlots({ business_id, service_id, date, employe
 
       // overlaps con feriados/bloqueos, breaks y citas
       const blocked = blk.some(b => hasOverlap(slotStart, blockEnd, dayjs(b.starts_at), dayjs(b.ends_at)))
-                    || brk.some(b => hasOverlap(slotStart, blockEnd, dayjs(b.starts_at), dayjs(b.ends_at)));
+        || brk.some(b => hasOverlap(slotStart, blockEnd, dayjs(b.starts_at), dayjs(b.ends_at)));
       if (!blocked) {
         const busy = apps.some(a => hasOverlap(slotStart, blockEnd, dayjs(a.starts_at), dayjs(a.ends_at)));
         if (!busy) {

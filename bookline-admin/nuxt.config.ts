@@ -3,6 +3,7 @@ export default defineNuxtConfig({
     enabled: true,
   },
 
+  css: ['~/assets/css/main.css'],
   modules: ['@pinia/nuxt', '@nuxtjs/tailwindcss'],
 
   runtimeConfig: {
