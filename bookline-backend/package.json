@@ -1,0 +1,40 @@
+{
+  "name": "bookline_backend",
+  "version": "1.0.0",
+  "description": "Bookline API starter (Node.js + Express, MySQL, MongoDB)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "bookline",
+    "appointments",
+    "reservations",
+    "express",
+    "mysql",
+    "mongodb"
+  ],
+  "author": "Mario (Bookline)",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "body-parser": "^1.20.3",
+    "cors": "^2.8.5",
+    "dayjs": "^1.11.19",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.5.1",
+    "mysql2": "^3.11.3",
+    "node-cron": "^4.2.1",
+    "nodemailer": "^7.0.10",
+    "swagger-ui-express": "^5.0.1",
+    "yamljs": "^0.3.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
