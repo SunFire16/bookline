@@ -28,7 +28,8 @@
         </div>
         <div>
           <label for="password" class="sr-only">Password</label>
-          <input id="password" name="password" type="password" autocomplete="new-password" required v-model="form.password"
+          <input id="password" name="password" type="password" autocomplete="new-password" required
+            v-model="form.password"
             class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-primary-500 focus:border-primary-500 focus:z-10 sm:text-sm dark:bg-dark-800 dark:border-dark-700 dark:text-white"
             placeholder="Password" />
         </div>
@@ -38,7 +39,8 @@
         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
           I am a...
         </label>
-        <select v-model="form.role" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm rounded-md dark:bg-dark-800 dark:border-dark-700 dark:text-white">
+        <select v-model="form.role"
+          class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm rounded-md dark:bg-dark-800 dark:border-dark-700 dark:text-white">
           <option value="owner">Business Owner</option>
           <option value="client">Client</option>
         </select>
@@ -50,7 +52,7 @@
           {{ authStore.loading ? 'Creating account...' : 'Sign up' }}
         </button>
       </div>
-      
+
       <div v-if="errorMsg" class="text-red-500 text-sm text-center mt-2">
         {{ errorMsg }}
       </div>

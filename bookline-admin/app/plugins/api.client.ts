@@ -13,9 +13,9 @@ export default defineNuxtPlugin((nuxtApp) => {
   api.interceptors.request.use((request) => {
     const auth = useAuthStore()
 
-    if (auth.accessToken) {
+    if (auth.token) {
       request.headers = request.headers || {}
-      request.headers.Authorization = `Bearer ${auth.accessToken}`
+      request.headers.Authorization = `Bearer ${auth.token}`
     }
 
     return request

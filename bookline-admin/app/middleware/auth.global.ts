@@ -1,13 +1,23 @@
+import { useAuthStore } from '~/stores/auth'
+
+const PUBLIC_ROUTES = ['/login', '/register', '/auth/register']
+
 export default defineNuxtRouteMiddleware((to) => {
   const auth = useAuthStore()
+  const hasToken = !!auth.token
 
-  const publicRoutes = ['/login']
-
-  if (!auth.accessToken && !publicRoutes.includes(to.path)) {
-    return navigateTo('/login')
+  // Rutas públicas
+  if (PUBLIC_ROUTES.includes(to.path)) {
+    // Si ya está logueado y va al login, mándalo al home/admin
+    if (hasToken && (to.path === '/login')) {
+      return navigateTo('/')
+    }
+    return
   }
 
-  if (auth.accessToken && to.path === '/login') {
-    return navigateTo('/')
+  // Rutas protegidas
+  if (!hasToken) {
+    return navigateTo('/login')
+    // o si quieres usar la nueva vista: return navigateTo('/auth/login')
   }
 })
